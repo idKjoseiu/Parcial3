@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Boletos - Eventos Panamá</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Enlazamos el script al final del body para asegurar que el DOM esté cargado -->
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Eventos Panamá</h1>
+        <h2>Venta de Boletos para Concierto en el Estadio Roberto Durán</h2>
+    </header>
+
+    <main class="container">
+        <!-- Sección del Formulario de Venta de boletos -->
+        <section class="card sale-form-section">
+            <h3>Registrar Nueva Venta</h3>
+            <form id="sale-form">
+                <div class="form-group">
+                    <label for="client-name">Nombre del Cliente:</label>
+                    <input type="text" id="client-name" placeholder="Ej: Ana Pérez" required>
+                </div>
+
+                <div class="ticket-inputs">
+                    <div class="form-group">
+                        <label for="vip-tickets">Puestos VIP ($50.00)</label>
+                        <input type="number" id="vip-tickets" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="seats-tickets">Puestos Butacas (.00)</label>
+                        <input type="number" id="seats-tickets" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="general-tickets">Puestos Generales (.00)</label>
+                        <input type="number" id="general-tickets" min="0" value="0">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-submit">Registrar Venta</button>
+                <p id="error-message" class="error-text"></p>
+            </form>
+        </section>
+
+        <!-- Sección de Resumen General del Evento -->
+        <section class="card summary-section">
+            <h3>Resumen General del Evento</h3>
+            <div id="summary-content">
+                <div class="summary-item">
+                    <h4>Puestos VIP</h4>
+                    <p>Boletos Vendidos: <span id="total-vip-tickets">0</span></p>
+                    <p>Total Acumulado: <span id="total-vip-revenue">.00</span></p>
+                </div>
+                <div class="summary-item">
+                    <h4>Puestos Butacas</h4>
+                    <p>Boletos Vendidos: <span id="total-seats-tickets">0</span></p>
+                    <p>Total Acumulado: <span id="total-seats-revenue">.00</span></p>
+                </div>
+                <div class="summary-item">
+                    <h4>Puestos Generales</h4>
+                    <p>Boletos Vendidos: <span id="total-general-tickets">0</span></p>
+                    <p>Total Acumulado: <span id="total-general-revenue">.00</span></p>
+                </div>
+                <div class="summary-total">
+                    <h4>Totales del Evento</h4>
+                    <p>Total Boletos Vendidos: <span id="grand-total-tickets">0</span></p>
+                    <p>Ingresos Totales: <span id="grand-total-revenue">.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Historial de Ventas -->
+        <section class="card history-section">
+            <h3>Historial de Ventas</h3>
+            <div class="table-container">
+                <table id="sales-history-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>VIP</th>
+                            <th>Butacas</th>
+                            <th>General</th>
+                            <th>Total Venta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-history-body">
+                        <!-- Las filas de ventas se agregarán aquí con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Eventos Panamá. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
